@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Học Tiếng Anh Sắc Màu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            margin: 0; display: flex; align-items: center; justify-content: center; 
+            min-height: 100vh; padding: 15px;
+            /* Gradient nền động */
+            background: linear-gradient(45deg, #FF6B6B, #FFD93D, #6BFF6B, #3DCCFF);
+            background-size: 400% 400%;
+            animation: gradientBackground 15s ease infinite;
+        }
+
+        @keyframes gradientBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card { 
+            background: rgba(255, 255, 255, 0.95); /* Nền hơi trong suốt */
+            padding: 30px; border-radius: 25px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); /* Shadow nổi bật hơn */
+            text-align: center; width: 100%; max-width: 480px;
+            transform: scale(0.98); /* Hiệu ứng ban đầu hơi nhỏ */
+            animation: fadeInScale 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .hidden { display: none !important; }
+        
+        .btn-back-menu {
+            background: linear-gradient(45deg, #a5a5a5, #7f8c8d); /* Gradient cho nút back */
+            color: white; border: none; padding: 10px 20px; border-radius: 10px; 
+            cursor: pointer; font-size: 0.95rem; margin-bottom: 25px; width: 100%;
+            font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .btn-back-menu:hover { 
+            background: linear-gradient(45deg, #7f8c8d, #a5a5a5); 
+            transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .menu-btn { 
+            background: linear-gradient(45deg, #3498db, #2980b9); /* Gradient cho nút menu */
+            color: white; border: none; padding: 18px; border-radius: 15px; 
+            cursor: pointer; margin: 10px 0; font-size: 1.2rem; width: 100%; 
+            transition: all 0.3s ease; display: flex; align-items: center; 
+            justify-content: center; gap: 12px; font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        .menu-btn:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2); 
+            background: linear-gradient(45deg, #2980b9, #3498db);
+        }
+        .menu-btn.test { background: linear-gradient(45deg, #e67e22, #d35400); }
+        .menu-btn.test:hover { background: linear-gradient(45deg, #d35400, #e67e22); }
+
+
+        .word-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 25px 0; }
+        .char-input { 
+            width: 38px; height: 48px; border: 2px solid #aaddff; border-radius: 10px; 
+            text-align: center; font-size: 1.4rem; font-weight: bold; text-transform: uppercase; 
+            background: #e9f5ff; /* Nền xanh nhạt cho input */
+            transition: all 0.2s ease;
+        }
+        .char-input:focus { 
+            border-color: #007bff; outline: none; background: #cceeff; 
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+            transform: scale(1.05); /* Phóng to nhẹ khi focus */
+        }
+
+        #timer { 
+            font-size: 2.5rem; color: #e74c3c; font-weight: bold; margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .btn-check { 
+            background: linear-gradient(45deg, #2ecc71, #27ae60); /* Gradient nút kiểm tra */
+            color: white; border: none; padding: 18px; border-radius: 15px; 
+            cursor: pointer; font-size: 1.2rem; font-weight: bold; width: 100%; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+        .btn-check:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+        }
+
+        input[type="text"], input[type="password"] { 
+            width: 100%; padding: 14px; margin: 10px 0; border: 1px solid #c0c0c0; 
+            border-radius: 10px; box-sizing: border-box; font-size: 1rem;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        h2 { color: #333; margin-bottom: 25px; text-shadow: 1px 1px 2px rgba(0,0,0,0.05); }
+        #hint-text { font-size: 2.2rem; margin: 20px 0; color: #0056b3; }
+        #progress { color: #666; font-size: 0.95rem; margin-bottom: 10px; }
+        #message { font-size: 1.1rem; margin-top: 20px; font-weight: bold; min-height: 28px; }
+
+        /* Responsive cho điện thoại */
+        @media (max-width: 400px) {
+            .char-input { width: 30px; height: 40px; font-size: 1.1rem; }
+            .menu-btn, .btn-check { font-size: 1rem; padding: 15px; }
+            #timer { font-size: 2rem; }
+            #hint-text { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div id="login-screen">
+        <h2 style="color: #4CAF50;">🎉 Chào mừng đến với Học English với Mạnh Đạt  🎉</h2>
+        <input type="text" id="username" placeholder="Tên đăng nhập (admin)">
+        <input type="password" id="password" placeholder="Mật khẩu (123)">
+        <button class="menu-btn" onclick="handleLogin()"><i class="fas fa-sign-in-alt"></i> Bắt đầu học ngay</button>
+        <p id="login-error" style="color: red; font-size: 0.8rem;"></p>
+    </div>
+
+    <div id="menu" class="hidden">
+        <h2 id="welcome-text" style="color: #3498db;"></h2>
+        <button class="menu-btn" onclick="startApp('normal')"><i class="fas fa-book-open"></i> Học bình thường</button>
+        <button class="menu-btn test" onclick="startApp('test')"><i class="fas fa-hourglass-half"></i> Kiểm tra 10 câu</button>
+        <button class="btn-back-menu" style="margin-top: 25px;" onclick="location.reload()"><i class="fas fa-sign-out-alt"></i> Đăng xuất</button>
+    </div>
+
+    <div id="game-area" class="hidden">
+        <button class="btn-back-menu" onclick="goBack()"><i class="fas fa-arrow-left"></i> Quay lại chọn chế độ</button>
+        
+        <div id="timer" class="hidden">20</div>
+        <div id="progress" style="color: #666; font-size: 0.95rem;"></div>
+        <div id="hint-text" style="font-size: 2.2rem; font-weight: bold; margin: 20px 0; color: #0056b3;"></div>
+        <div id="word-grid" class="word-grid"></div>
+        <button id="check-btn" class="btn-check" onclick="checkAnswer()"><i class="fas fa-check"></i> KIỂM TRA</button>
+        <div id="message" style="margin-top: 20px; font-weight: bold; min-height: 28px;"></div>
+    </div>
+</div>
+
+<script>
+    const vocabulary = [
+        {q: "Quả táo", a: "APPLE"}, {q: "Con kiến", a: "ANT"}, {q: "Cánh tay", a: "ARM"}, {q: "Quả bóng", a: "BALL"}, {q: "Em bé", a: "BABY"},
+        {q: "Cái túi", a: "BAG"}, {q: "Con chim", a: "BIRD"}, {q: "Cuốn sách", a: "BOOK"}, {q: "Xe buýt", a: "BUS"}, {q: "Chiếc bánh", a: "CAKE"},
+        {q: "Con mèo", a: "CAT"}, {q: "Cái ghế", a: "CHAIR"}, {q: "Thành phố", a: "CITY"}, {q: "Mát mẻ", a: "COOL"}, {q: "Con bò", a: "COW"},
+        {q: "Cái cốc", a: "CUP"}, {q: "Bố/Cha", "a": "DADDY"}, {q: "Ngày", a: "DAY"}, {q: "Con chó", a: "DOG"}, {q: "Búp bê", a: "DOLL"},
+        {q: "Cánh cửa", a: "DOOR"}, {q: "Con vịt", a: "DUCK"}, {q: "Quả trứng", a: "EGG"}, {q: "Số tám", a: "EIGHT"}, {q: "Mắt", a: "EYE"},
+        {q: "Khuôn mặt", a: "FACE"}, {q: "Gia đình", a: "FAMILY"}, {q: "Nhanh", a: "FAST"}, {q: "Cánh đồng", a: "FIELD"}, {q: "Con cá", a: "FISH"},
+        {q: "Số năm", a: "FIVE"}, {q: "Sàn nhà", a: "FLOOR"}, {q: "Bông hoa", a: "FLOWER"}, {q: "Thức ăn", a: "FOOD"}, {q: "Bàn chân", a: "FOOT"},
+        {q: "Khu rừng", a: "FOREST"}, {q: "Số bốn", a: "FOUR"}, {q: "Trái cây", a: "FRUIT"}, {q: "Trò chơi", a: "GAME"}, {q: "Khu vườn", a: "GARDEN"},
+        {q: "Cô gái", a: "GIRL"}, {q: "Dê", a: "GOAT"}, {q: "Tốt", a: "GOOD"}, {q: "Cỏ", a: "GRASS"}, {q: "Màu xanh", a: "GREEN"},
+        {q: "Bàn tay", a: "HAND"}, {q: "Hạnh phúc", a: "HAPPY"}, {q: "Cái mũ", a: "HAT"}, {q: "Đầu", a: "HEAD"}, {q: "Trái tim", a: "HEART"},
+        {q: "Giúp đỡ", a: "HELP"}, {q: "Nhà", a: "HOME"}, {q: "Ngựa", a: "HORSE"}, {q: "Nóng", a: "HOT"}, {q: "Ngôi nhà", a: "HOUSE"},
+        {q: "Kem", a: "ICE"}, {q: "Đảo", a: "ISLAND"}, {q: "Nước ép", a: "JUICE"}, {q: "Chìa khóa", a: "KEY"}, {q: "Nhà vua", a: "KING"},
+        {q: "Cái diều", a: "KITE"}, {q: "Cái chân", a: "LEG"}, {q: "Quả chanh", a: "LEMON"}, {q: "Sư tử", a: "LION"}, {q: "Tình yêu", a: "LOVE"},
+        {q: "Đàn ông", a: "MAN"}, {q: "Bản đồ", a: "MAP"}, {q: "Sữa", a: "MILK"}, {q: "Mặt trăng", a: "MOON"}, {q: "Mẹ", a: "MOTHER"},
+        {q: "Cái miệng", a: "MOUTH"}, {q: "Tên", a: "NAME"}, {q: "Cái cổ", a: "NECK"}, {q: "Số chín", a: "NINE"}, {q: "Mũi", a: "NOSE"},
+        {q: "Sổ tay", a: "NOTE"}, {q: "Số một", a: "ONE"}, {q: "Cam", a: "ORANGE"}, {q: "Giấy", a: "PAPER"}, {q: "Bút chì", a: "PENCIL"},
+        {q: "Con lợn", a: "PIG"}, {q: "Máy bay", a: "PLANE"}, {q: "Mưa", a: "RAIN"}, {q: "Màu đỏ", a: "RED"}, {q: "Gạo/Cơm", a: "RICE"},
+        {q: "Con sông", a: "RIVER"}, {q: "Con đường", a: "ROAD"}, {q: "Mái nhà", a: "ROOF"}, {q: "Căn phòng", a: "ROOM"}, {q: "Trường học", a: "SCHOOL"},
+        {q: "Biển", a: "SEA"}, {q: "Con cừu", a: "SHEEP"}, {q: "Số sáu", a: "SIX"}, {q: "Bầu trời", a: "SKY"}, {q: "Ngủ", a: "SLEEP"},
+        {q: "Mặt trời", a: "SUN"}, {q: "Bàn học", a: "TABLE"}, {q: "Số mười", a: "TEN"}, {q: "Cây cối", a: "TREE"}, {q: "Nước", a: "WATER"},
+        {q: "Cánh", a: "WING"}, {q: "Đồng hồ", a: "WATCH"}, {q: "Gió", a: "WIND"}, {q: "Bánh xe", a: "WHEEL"}, {q: "Cá voi", a: "WHALE"},
+        {q: "Màu trắng", a: "WHITE"}, {q: "Hổ", a: "TIGER"}, {q: "Răng", a: "TOOTH"}, {q: "Đồ chơi", a: "TOY"}, {q: "Xe lửa", a: "TRAIN"},
+        {q: "Rùa", a: "TURTLE"}, {q: "Số hai", a: "TWO"}, {q: "Ngôi sao", a: "STAR"}, {q: "Cửa hàng", a: "SHOP"}, {q: "Con tàu", a: "SHIP"},
+        {q: "Áo sơ mi", a: "SHIRT"}, {q: "Đôi giày", a: "SHOE"}, {q: "Rắn", a: "SNAKE"}, {q: "Tuyết", a: "SNOW"}, {q: "Súp/Canh", a: "SOUP"},
+        {q: "Thìa/Muỗng", a: "SPOON"}, {q: "Hòn đá", a: "STONE"}, {q: "Dài", a: "LONG"}, {q: "Ngắn", a: "SHORT"}, {q: "Nhỏ", a: "SMALL"},
+        {q: "To lớn", a: "LARGE"}, {q: "Màu đen", a: "BLACK"}, {q: "Màu xanh dương", a: "BLUE"}, {q: "Màu nâu", a: "BROWN"}, {q: "Màu hồng", a: "PINK"},
+        {q: "Vui vẻ", a: "FUN"}, {q: "Rẻ", a: "CHEAP"}, {q: "Đắt tiền", a: "RICH"}, {q: "Nghèo", a: "POOR"}, {q: "Sạch sẽ", a: "CLEAN"},
+        {q: "Bẩn/Dơ", a: "DIRTY"}, {q: "Dễ dàng", a: "EASY"}, {q: "Khó", a: "HARD"}, {q: "Lạnh", a: "COLD"}, {q: "Cao", a: "HIGH"},
+        {q: "Thấp", a: "LOW"}, {q: "Mới", a: "NEW"}, {q: "Cũ/Già", a: "OLD"}, {q: "Yếu", a: "WEAK"}, {q: "Mạnh mẽ", a: "STRONG"},
+        {q: "Mềm mại", a: "SOFT"}, {q: "Sáng", a: "BRIGHT"}, {q: "Tối", a: "DARK"}, {q: "Ngọt", a: "SWEET"}, {q: "Bánh mì", a: "BREAD"}
+    ];
+
+    let gameData = [], mode = "", currentIndex = 0, score = 0, timeLeft = 20;
+    let timerInterval, isProcessing = false;
+
+    function handleLogin() {
+        const u = document.getElementById('username').value;
+        const p = document.getElementById('password').value;
+        if (u === "admin" && p === "123") {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('menu').classList.remove('hidden');
+            document.getElementById('welcome-text').innerHTML = `<i class="fas fa-hand-sparkles"></i> Chào, ${u}!`; // Thêm icon
+        } else {
+            document.getElementById('login-error').innerText = "Sai tài khoản hoặc mật khẩu!";
+        }
+    }
+
+    function startApp(selectedMode) {
+        mode = selectedMode; currentIndex = 0; score = 0;
+        gameData = [...vocabulary].sort(() => Math.random() - 0.5);
+        if (mode === 'test') gameData = gameData.slice(0, 10);
+        
+        document.getElementById('menu').classList.add('hidden');
+        document.getElementById('game-area').classList.remove('hidden');
+        initGame();
+    }
+
+    function initGame() {
+        if (currentIndex >= gameData.length) { endGame(); return; }
+        isProcessing = false;
+        document.getElementById('check-btn').disabled = false;
+        document.getElementById('message').innerText = "";
+        
+        const item = gameData[currentIndex];
+        document.getElementById('hint-text').innerText = item.q;
+        document.getElementById('progress').innerText = `${mode==='test'?'KIỂM TRA':'HỌC'}: ${currentIndex+1}/${gameData.length}`;
+        
+        const grid = document.getElementById('word-grid');
+        grid.innerHTML = '';
+        for (let i = 0; i < item.a.length; i++) {
+            const input = document.createElement('input');
+            input.className = 'char-input';
+            input.maxLength = 1;
+            input.oninput = function() { if(this.value && this.nextElementSibling) this.nextElementSibling.focus(); };
+            input.onkeydown = function(e) {
+                if(e.key === 'Backspace' && !this.value && this.previousElementSibling) this.previousElementSibling.focus();
+                if(e.key === 'Enter') checkAnswer();
+            };
+            grid.appendChild(input);
+        }
+        grid.firstChild.focus();
+        if (mode === 'test') startTimer();
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        timeLeft = 20;
+        document.getElementById('timer').classList.remove('hidden');
+        document.getElementById('timer').innerText = timeLeft;
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = timeLeft;
+            if (timeLeft <= 0) { clearInterval(timerInterval); if(!isProcessing) nextQuestion(); }
+        }, 1000);
+    }
+
+    function checkAnswer() {
+        if (isProcessing) return;
+        isProcessing = true;
+        document.getElementById('check-btn').disabled = true;
+        clearInterval(timerInterval);
+        let userAns = "";
+        document.querySelectorAll('.char-input').forEach(i => userAns += i.value.toUpperCase());
+        const msg = document.getElementById('message');
+        if (userAns === gameData[currentIndex].a) {
+            score++; msg.innerText = "Chính xác! 🎉"; msg.style.color = "#27ae60";
+        } else {
+            msg.innerText = `Sai! (${gameData[currentIndex].a})`; msg.style.color = "#e74c3c";
+        }
+        setTimeout(nextQuestion, 1200);
+    }
+
+    function nextQuestion() { currentIndex++; initGame(); }
+
+    function goBack() {
+        if (confirm("Dừng bài và quay lại Menu chọn chế độ?")) {
+            clearInterval(timerInterval);
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('menu').classList.remove('hidden');
+            document.getElementById('timer').classList.add('hidden');
+        }
+    }
+
+    function endGame() {
+        clearInterval(timerInterval);
+        let comment = "";
+        if (score < 5) comment = "Quá Ngu";
+        else if (score <= 8) comment = "Cũng được đấy";
+        else comment = "Tao cũng không ngờ mày làm được đến đây đấy";
+
+        alert(`KẾT THÚC!\nĐiểm: ${score}/${gameData.length}\nNhận xét: ${comment}`);
+        location.reload();
+    }
+</script>
+</body>
+</html>
